@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraStore | Tu tienda de tecnología premium</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Descubre dispositivos, accesorios y wearables premium en AuraStore. Tu tecnología con diseño de vanguardia y envío rápido.">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Vanilla CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top Header / Navigation -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo" id="btn-logo">
+        <span class="logo-dot"></span> AuraStore
+      </a>
+      
+      <!-- Search Bar -->
+      <div class="search-bar">
+        <i data-lucide="search" class="search-icon"></i>
+        <input type="text" id="search-input" placeholder="Buscar productos premium...">
+      </div>
+
+      <!-- Navigation Actions -->
+      <div class="nav-actions">
+        <!-- Auth state indicator -->
+        <div id="auth-section">
+          <button id="btn-login-open" class="btn btn-secondary">
+            <i data-lucide="user"></i> Iniciar Sesión
+          </button>
+        </div>
+
+        <!-- Cart trigger -->
+        <button id="btn-cart-toggle" class="btn-cart">
+          <i data-lucide="shopping-bag"></i>
+          <span class="cart-badge" id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section" id="hero-banner">
+    <div class="hero-content">
+      <span class="hero-tag">Colección Exclusiva 2026</span>
+      <h1 class="hero-title">Tecnología de Vanguardia Diseñada para tu Estilo</h1>
+      <p class="hero-subtitle">Experimenta el audio espacial, la ergonomía y la productividad en su máxima expresión.</p>
+      <div class="hero-actions">
+        <a href="#catalog" class="btn btn-primary">Ver Catálogo</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Container -->
+  <main class="main-container" id="catalog">
+    <div class="catalog-header">
+      <div class="category-filters" id="categories-container">
+        <!-- Dynanmic Category Buttons will go here -->
+      </div>
+      <div class="catalog-sort">
+        <i data-lucide="sliders-horizontal"></i>
+        <select id="sort-select">
+          <option value="default">Recomendado</option>
+          <option value="price-asc">Precio: Bajo a Alto</option>
+          <option value="price-desc">Precio: Alto a Bajo</option>
+          <option value="rating">Mejor Calificación</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="product-grid" id="product-grid">
+      <!-- Dynamic Products go here -->
+    </div>
+  </main>
+
+  <!-- Shopping Cart Side Drawer -->
+  <div class="drawer-overlay" id="cart-drawer-overlay"></div>
+  <aside class="cart-drawer" id="cart-drawer">
+    <div class="drawer-header">
+      <h3>Tu Carrito</h3>
+      <button class="btn-close" id="btn-cart-close"><i data-lucide="x"></i></button>
+    </div>
+    
+    <div class="drawer-body" id="cart-items-container">
+      <!-- Dynamic cart items go here -->
+    </div>
+
+    <div class="drawer-footer">
+      <div class="cart-total-row">
+        <span>Total:</span>
+        <span id="cart-total">$0.00</span>
+      </div>
+      
+      <!-- Shipping address if logged in -->
+      <div id="shipping-container" class="shipping-section hidden">
+        <label for="shipping-address">Dirección de Envío:</label>
+        <input type="text" id="shipping-address" placeholder="Calle, Ciudad, Código Postal">
+      </div>
+
+      <button id="btn-checkout" class="btn btn-primary btn-block">Proceder a la Compra</button>
+      <p id="checkout-warning" class="checkout-msg-warning hidden">Debes iniciar sesión para realizar la compra.</p>
+    </div>
+  </aside>
+
+  <!-- Auth Modal -->
+  <div class="modal-overlay" id="auth-modal-overlay"></div>
+  <div class="modal" id="auth-modal">
+    <button class="btn-close modal-close-btn" id="btn-auth-close"><i data-lucide="x"></i></button>
+    
+    <!-- Login Tab -->
+    <div id="login-form-container">
+      <h2 class="modal-title">Iniciar Sesión</h2>
+      <p class="modal-desc">Ingresa tus credenciales para acceder a tu cuenta.</p>
+      
+      <form id="login-form">
+        <div class="form-group">
+          <label for="login-email">Correo Electrónico</label>
+          <input type="email" id="login-email" required placeholder="tu@correo.com">
+        </div>
+        <div class="form-group">
+          <label for="login-password">Contraseña</label>
+          <input type="password" id="login-password" required placeholder="••••••••">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Entrar</button>
+      </form>
+      
+      <div class="modal-switch">
+        <span>¿No tienes una cuenta?</span>
+        <button id="btn-switch-register" class="btn-link">Regístrate</button>
+      </div>
+    </div>
+
+    <!-- Register Tab -->
+    <div id="register-form-container" class="hidden">
+      <h2 class="modal-title">Crear Cuenta</h2>
+      <p class="modal-desc">Únete y disfruta de compras seguras e historial de pedidos.</p>
+      
+      <form id="register-form">
+        <div class="form-group">
+          <label for="reg-username">Nombre de Usuario</label>
+          <input type="text" id="reg-username" required placeholder="Ej. Ana Pérez">
+        </div>
+        <div class="form-group">
+          <label for="reg-email">Correo Electrónico</label>
+          <input type="email" id="reg-email" required placeholder="tu@correo.com">
+        </div>
+        <div class="form-group">
+          <label for="reg-password">Contraseña</label>
+          <input type="password" id="reg-password" required placeholder="Mínimo 6 caracteres">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Registrarse</button>
+      </form>
+      
+      <div class="modal-switch">
+        <span>¿Ya tienes una cuenta?</span>
+        <button id="btn-switch-login" class="btn-link">Inicia sesión</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- User Dashboard Modal -->
+  <div class="modal-overlay" id="dashboard-modal-overlay"></div>
+  <div class="modal modal-large" id="dashboard-modal">
+    <button class="btn-close modal-close-btn" id="btn-dashboard-close"><i data-lucide="x"></i></button>
+    <h2 class="modal-title">Mi Cuenta</h2>
+    
+    <div class="dashboard-tabs">
+      <button class="tab-btn active" id="tab-orders">Historial de Pedidos</button>
+      <button class="tab-btn hidden" id="tab-admin">Panel de Administración</button>
+    </div>
+
+    <!-- User Orders Content -->
+    <div id="dashboard-orders-section" class="tab-content active">
+      <div class="order-list" id="order-list-container">
+        <!-- Dynamic Orders list -->
+      </div>
+    </div>
+
+    <!-- Admin Panel Content -->
+    <div id="dashboard-admin-section" class="tab-content hidden">
+      <div class="admin-panel-grid">
+        <div class="admin-form-card">
+          <h3>Agregar Nuevo Producto</h3>
+          <form id="admin-add-product-form">
+            <div class="form-group">
+              <label for="prod-name">Nombre del Producto</label>
+              <input type="text" id="prod-name" required placeholder="Ej. Teclado Apex">
+            </div>
+            <div class="form-group">
+              <label for="prod-desc">Descripción</label>
+              <textarea id="prod-desc" required placeholder="Descripción del producto..."></textarea>
+            </div>
+            <div class="form-group">
+              <label for="prod-price">Precio ($)</label>
+              <input type="number" id="prod-price" step="0.01" required placeholder="Ej. 129.99">
+            </div>
+            <div class="form-group">
+              <label for="prod-image">URL de Imagen</label>
+              <input type="url" id="prod-image" placeholder="URL de la imagen del producto">
+            </div>
+            <div class="form-group">
+              <label for="prod-category">Categoría</label>
+              <input type="text" id="prod-category" required placeholder="Ej. Accesorios">
+            </div>
+            <div class="form-group">
+              <label for="prod-stock">Stock Inicial</label>
+              <input type="number" id="prod-stock" required value="10" placeholder="Ej. 10">
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Agregar Producto</button>
+          </form>
+        </div>
+
+        <div class="admin-products-list">
+          <h3>Inventario Actual</h3>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Producto</th>
+                  <th>Precio</th>
+                  <th>Stock</th>
+                  <th>Acción</th>
+                </tr>
+              </thead>
+              <tbody id="admin-products-tbody">
+                <!-- Dynamic admin product inventory lines -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification System -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- App logic script -->
+  <script src="app.js"></script>
+  <script>
+    // Initialize Lucide icons after loading script
+    lucide.createIcons();
+  </script>
+</body>
+</html>

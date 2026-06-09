@@ -1,0 +1,15 @@
+{
+  "name": "tienda-online",
+  "version": "1.0.0",
+  "description": "Una tienda online completa con carrito, login y base de datos",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.2"
+  }
+}
